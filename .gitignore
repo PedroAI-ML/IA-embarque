@@ -1,0 +1,86 @@
+# Git ignore file for MNIST Project
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+ENV/
+env/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# PyTorch
+*.pth
+*.pt
+
+# TensorFlow
+*.h5
+*.pb
+
+# Data files (except examples)
+data/MNIST/
+data/*.pkl
+data/*.npy
+
+# Model weights (too large for git)
+models/*.pth
+models/*.h5
+
+# Keep .txt weights for C (small enough)
+!models/*_weights.txt
+!models/*_metadata.json
+
+# C compilation
+inference_c/build/
+inference_c/bin/
+*.o
+*.out
+*.exe
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+*.log
+
+# Docker
+.dockerignore
+
+# Docs (keep PDFs but not large images)
+docs/*.aux
+docs/*.log
+docs/*.toc
+docs/*.png
+docs/*.jpg
+
+# Temporary files
+tmp/
+temp/
+*.tmp

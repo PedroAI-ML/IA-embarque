@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  student_gpu:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: student_gpu_projet_mnist
+    volumes:
+      - ../training:/workspace/training
+      - ../models:/workspace/models
+      - ../data:/workspace/data
+      - ../utils:/workspace/utils
+      - ../docs:/workspace/docs
+    working_dir: /workspace
+    stdin_open: true
+    tty: true
+    # Activer le GPU NVIDIA (Docker Desktop + WSL2 + NVIDIA Container Toolkit requis)
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
